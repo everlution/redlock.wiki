@@ -97,6 +97,21 @@ If you want to develop your own adapter (using another package such as PHPRedis)
 
 Theoretically it is possible to mix different adapters  even using different technologies. For example we can have a cluster of 5 adapters with 3 of them using Redis (of which 2 are using the Predis adapter and 1 the PHP Redis extension adapter) and 2 of them using MySQL, however this is not a good idea.
 
+Here is an example with the Predis adapter:
+
+```php
+use Everlution\Redlock\Adapter\PredisAdapter;
+
+$adapter = new PredisAdapter(
+    new \Predis\Client(array(
+        'host'    => '127.0.0.1',
+        'port'    => 6379,
+        'timeout' => 0,
+        'async'   => false,
+    )
+));
+```
+
 ## The Lock Type Manager
 
 This class (`\Everlution\Redlock\Manager\LockTypeManager`) implements the logic of the *Lock Types Truth Table* mentioned above in order to define whether a lock can be acquired or not depending by the current locks.
