@@ -1,6 +1,6 @@
-# Redlock
+## Distributed locks with Redis
 
-An implementation of the [Redlock] [1] algorithm.
+This library is an implementation of the [Redlock] [1] algorithm.
 
 It is worth it to take a look at the wikipedia page for [distributed locking] [2].
 
@@ -11,10 +11,15 @@ It is worth it to take a look at the wikipedia page for [distributed locking] [2
 
 ## Adapters
 
-This library is provided with two different adapters:
+An adapter is a class that maps a specific Redis master instance which is supposed to store the lock.
 
-* [Predis] [3]
-* [PHP Redis extension] [4]
+The current available adapters are:
+
+* [Predis] [3] - `\Everlution\Redlock\Adapter\PredisAdapter`
+
+Every adapter must implement the interface `\Everlution\Redlock\Adapter\AdapterInterface`. 
+
+Theoretically it is possible to mix different adapters  even using different technologies. For example we can have a cluster of 5 adapters with 3 of them using Redis (of which 2 are using the Predis adapter and 1 the PHP Redis extension adapter) and 2 of them using MySQL, however this is not a good idea. 
 
 ## Locks
 
@@ -54,6 +59,10 @@ This is the traditional exclusive lock which allows read and update access to th
 | **PR** | Y  | Y  | N  | Y  | N  | N  |
 | **PW** | Y  | Y  | N  | N  | N  | N  |
 | **EX** | Y  | N  | N  | N  | N  | N  |
+
+## To do
+
+* Add a new adapter for [PHP Redis extension] [4]
 
 ## Contributors
 
