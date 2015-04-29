@@ -30,6 +30,8 @@ In order to run the tests execute:
 ./vendor/bin/phpunit tests
 ```
 
+Some of the tests are actually using `sleep()` in order to make some locks expire, so please be patient.
+
 ## Locks
 
 A lock is an object composed by:
