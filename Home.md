@@ -143,6 +143,8 @@ This class (`\Everlution\Redlock\Manager\LockTypeManager`) implements the logic 
 
 This is the class that actually allows you to acquire/release a lock distributing it on all the instances.
 
+For the suggested number of adapters and other info on the best configuration please read this [article] [1] carefully.
+
 ```php
 use Everlution\Redlock\Manager\LockManager;
 use Everlution\Redlock\Manager\LockTypeManager;
@@ -157,6 +159,14 @@ $lockManager = new \Everlution\Redlock\Manager\LockManager(
     $retryCount, // the number of times we want to try to acquire the lock on failure
     $retryMaxDelay // the max delay before a retry
 );
+
+$lockManager
+    ->addAdapter($adapter1)
+    ->addAdapter($adapter2)
+    ->addAdapter($adapter3)
+    ->addAdapter($adapter4)
+    ->addAdapter($adapter5)
+;
 
 $lock = new Lock('printer', LockType::EX, 'thisIsTheRandomToken', 60);
 
