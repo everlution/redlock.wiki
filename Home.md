@@ -9,6 +9,27 @@ It is worth it to take a look at the wikipedia page for [distributed locking] [2
 * PHP >= 5.4
 * Redis
 
+## Installation
+
+Just clone the repository and run composer:
+
+```bash
+git clone https://github.com/everlution/redlock.git
+composer install
+```
+
+### Testing
+
+If you want to run the tests you need to change the `tests/config.yml` config file in order to specify the valid and invalid Redis instances that the testing suite should use for the integration tests.
+
+In the `tests/vagrant` folder you can find the vagrant files that can spin up 5 different virtual machines with the Redis service.
+
+In order to run the tests execute:
+
+```bash
+./vendor/bin/phpunit tests
+```
+
 ## Locks
 
 A lock is an object composed by:
