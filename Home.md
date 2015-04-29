@@ -18,6 +18,18 @@ A lock is an object composed by:
 * **Token** is a random value used for security reasons (for example you can release a lock only if you provide the same token)
 * **Validity time** is the time in seconds that we want the lock to live for, after that the lock would be released
 
+```php
+use Everlution\Redlock\Model\Lock;
+use Everlution\Redlock\Model\LockType;
+
+$resourceName = 'printer';
+$type = LockType::EX; // Exclusive lock
+$token = 'thisIsTheRandomToken';
+$validityTime = 60; // 60 seconds
+
+$lock = new Lock($resourceName, $type, $token, $validityTime);
+```
+
 ### Lock types
 
 The library allows to acquire different types of locks.
@@ -107,6 +119,20 @@ $lockManager = new \Everlution\Redlock\Manager\LockManager(
     $retryCount, // the number of times we want to try to acquire the lock on failure
     $retryMaxDelay // the max delay before a retry
 );
+
+$lock = new Lock('printer', LockType::EX, 'thisIsTheRandomToken', 60);
+
+$acquired = $lockManager->acquireLock($lock);
+
+if ($acquired) {
+    echo 'The lock has been acquired successfully';
+}
+
+$released = $lockManager->releaseLock($lock);
+
+if ($released) {
+    echo 'The lock has been released successfully';
+}
 ```
 
 ## Examples
