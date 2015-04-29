@@ -18,7 +18,7 @@ git clone https://github.com/everlution/redlock.git
 composer install
 ```
 
-### Testing
+## Testing
 
 If you want to run the tests you need to change the `tests/config.yml` config file in order to specify the valid and invalid Redis instances that the testing suite should use for the integration tests.
 
