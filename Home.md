@@ -22,7 +22,7 @@ composer install
 
 If you want to run the tests you need to change the `tests/config.yml` config file in order to specify the valid and invalid Redis instances that the testing suite should use for the integration tests.
 
-In the `tests/vagrant` folder you can find the vagrant files that can spin up 5 different virtual machines with the Redis service.
+In the `tests/vagrant` folder you can find the vagrant files that can spin up 5 different virtual machines with the Redis service. This is required by the default `tests/config.yml` unless you change it (knowing what you are actually doing).
 
 In order to run the tests execute:
 
