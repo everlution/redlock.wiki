@@ -9,6 +9,70 @@ It is worth it to take a look at the wikipedia page for [distributed locking] [2
 * PHP >= 5.4
 * Redis
 
+## Locks
+
+A lock is an object composed by:
+
+* **Resource name** is the unique name given to a specific resource that we want to lock
+* **Lock type** specifies what kind of lock we are asking for (see below)
+* **Token** is a random value used for security reasons (for example you can release a lock only if you provide the same token)
+* **Validity time** is the time in seconds that we want the lock to live for, after that the lock would be released
+
+### Lock types
+
+The library allows to acquire different types of locks.
+
+#### Null (NL)
+
+Indicates interest in the resource, but does not prevent other processes from locking it. It has the advantage that the resource and its lock value block are preserved, even when no processes are locking it.
+
+#### Protected Read (PR)
+
+This is the traditional share lock, which indicates a desire to read the resource but prevents other from updating it. Others can however also read the resource.
+
+#### Protected Write (PW)
+
+This is the traditional update lock, which indicates a desire to read and update the resource and prevents others from updating it. Others with Concurrent Read access can however read the resource.
+
+#### Concurrent Read (CR)
+
+Indicates a desire to read (but not update) the resource. It allows other processes to read or update the resource, but prevents others from having exclusive access to it. This is usually employed on high-level resources, in order that more restrictive locks can be obtained on subordinate resources.
+
+#### Concurrent Write (CW)
+
+Indicates a desire to read and update the resource. It also allows other processes to read or update the resource, but prevents others from having exclusive access to it. This is also usually employed on high-level resources, in order that more restrictive locks can be obtained on subordinate resources.
+
+#### Exclusive (EX)
+
+This is the traditional exclusive lock which allows read and update access to the resource, and prevents others from having any access to it.
+
+### Lock types truth table
+
+| Mode  | NL | CR | CW | PR | PW | EX |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| **NL** | Y  | Y  | Y  | Y  | Y  | Y  |
+| **CR** | Y  | Y  | Y  | Y  | Y  | N  |
+| **CW** | Y  | Y  | Y  | N  | N  | N  |
+| **PR** | Y  | Y  | N  | Y  | N  | N  |
+| **PW** | Y  | Y  | N  | N  | N  | N  |
+| **EX** | Y  | N  | N  | N  | N  | N  |
+
+## Key Generator
+
+A lock actually consists in a unique key saved in Redis.
+
+You can find the default key generator class `\Everlution\Redlock\KeyGenerator\DefaultKeyGenerator` that defines the keys in the following way:
+
+```
+{ResourceName}:{LockType}:{token}
+```
+
+## Quorum
+
+The quorum defines the rule in order to decide how many Redis instances storing the lock are required in order to consider the lock acquired.
+
+The provided quorum is `\Everlution\Redlock\Quorum\HalfPlusOneQuorum` which (guess what) considers the lock acquired only when half of the instances plus one are storing the lock.
+
 ## Adapters
 
 An adapter is a class that maps a specific Redis master instance which is supposed to store the lock.
@@ -19,46 +83,7 @@ The current available adapters are:
 
 Every adapter must implement the interface `\Everlution\Redlock\Adapter\AdapterInterface`. 
 
-Theoretically it is possible to mix different adapters  even using different technologies. For example we can have a cluster of 5 adapters with 3 of them using Redis (of which 2 are using the Predis adapter and 1 the PHP Redis extension adapter) and 2 of them using MySQL, however this is not a good idea. 
-
-## Locks
-
-The library allows to acquire different types of locks.
-
-### Null (NL)
-
-Indicates interest in the resource, but does not prevent other processes from locking it. It has the advantage that the resource and its lock value block are preserved, even when no processes are locking it.
-
-### Protected Read (PR)
-
-This is the traditional share lock, which indicates a desire to read the resource but prevents other from updating it. Others can however also read the resource.
-
-### Protected Write (PW)
-
-This is the traditional update lock, which indicates a desire to read and update the resource and prevents others from updating it. Others with Concurrent Read access can however read the resource.
-
-### Concurrent Read (CR)
-
-Indicates a desire to read (but not update) the resource. It allows other processes to read or update the resource, but prevents others from having exclusive access to it. This is usually employed on high-level resources, in order that more restrictive locks can be obtained on subordinate resources.
-
-### Concurrent Write (CW)
-
-Indicates a desire to read and update the resource. It also allows other processes to read or update the resource, but prevents others from having exclusive access to it. This is also usually employed on high-level resources, in order that more restrictive locks can be obtained on subordinate resources.
-
-### Exclusive (EX)
-
-This is the traditional exclusive lock which allows read and update access to the resource, and prevents others from having any access to it.
-
-## Locks truth table
-
-| Mode  | NL | CR | CW | PR | PW | EX |
-| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| **NL** | Y  | Y  | Y  | Y  | Y  | Y  |
-| **CR** | Y  | Y  | Y  | Y  | Y  | N  |
-| **CW** | Y  | Y  | Y  | N  | N  | N  |
-| **PR** | Y  | Y  | N  | Y  | N  | N  |
-| **PW** | Y  | Y  | N  | N  | N  | N  |
-| **EX** | Y  | N  | N  | N  | N  | N  |
+Theoretically it is possible to mix different adapters  even using different technologies. For example we can have a cluster of 5 adapters with 3 of them using Redis (of which 2 are using the Predis adapter and 1 the PHP Redis extension adapter) and 2 of them using MySQL, however this is not a good idea.
 
 ## To do
 
