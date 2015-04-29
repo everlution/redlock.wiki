@@ -48,12 +48,12 @@ This is the traditional exclusive lock which allows read and update access to th
 
 | Mode  | NL | CR | CW | PR | PW | EX |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| NL | Y  | Y  | Y  | Y  | Y  | Y  |
-| CR | Y  | Y  | Y  | Y  | Y  | N  |
-| CW | Y  | Y  | Y  | N  | N  | N  |
-| PR | Y  | Y  | N  | Y  | N  | N  |
-| PW | Y  | Y  | N  | N  | N  | N  |
-| EX | Y  | N  | N  | N  | N  | N  |
+| **NL** | Y  | Y  | Y  | Y  | Y  | Y  |
+| **CR** | Y  | Y  | Y  | Y  | Y  | N  |
+| **CW** | Y  | Y  | Y  | N  | N  | N  |
+| **PR** | Y  | Y  | N  | Y  | N  | N  |
+| **PW** | Y  | Y  | N  | N  | N  | N  |
+| **EX** | Y  | N  | N  | N  | N  | N  |
 
 ## Contributors
 
