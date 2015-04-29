@@ -18,6 +18,8 @@ This library is provided with two different adapters:
 
 ## Locks
 
+The library allows to acquire different types of locks.
+
 ### Null (NL)
 
 Indicates interest in the resource, but does not prevent other processes from locking it. It has the advantage that the resource and its lock value block are preserved, even when no processes are locking it.
@@ -41,6 +43,17 @@ Indicates a desire to read and update the resource. It also allows other process
 ### Exclusive (EX)
 
 This is the traditional exclusive lock which allows read and update access to the resource, and prevents others from having any access to it.
+
+## Locks truth table
+
+| Mode  | NL | CR | CW | PR | PW | EX |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| NL | Y  | Y  | Y  | Y  | Y  | Y  |
+| CR | Y  | Y  | Y  | Y  | Y  | N  |
+| CW | Y  | Y  | Y  | N  | N  | N  |
+| PR | Y  | Y  | N  | Y  | N  | N  |
+| PW | Y  | Y  | N  | N  | N  | N  |
+| EX | Y  | N  | N  | N  | N  | N  |
 
 ## Contributors
 
