@@ -11,11 +11,14 @@ It is worth it to take a look at the wikipedia page for [distributed locking] [2
 
 ## Installation
 
-Just clone the repository and run composer:
+You can find the library in packagist [here](https://packagist.org/packages/everlution/redlock).
 
-```bash
-git clone https://github.com/everlution/redlock.git
-composer install
+```json
+{
+  "require": {
+    "everlution/redlock": "dev-master"
+  }
+}
 ```
 
 ## Testing
