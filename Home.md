@@ -87,8 +87,31 @@ Theoretically it is possible to mix different adapters  even using different tec
 
 ## The Lock Type Manager
 
-This class implements the logic of the *Lock Types Truth Table* mentioned above in order to define whether a lock can be acquired or not depending by the current locks.
+This class (`\Everlution\Redlock\Manager\LockTypeManager`) implements the logic of the *Lock Types Truth Table* mentioned above in order to define whether a lock can be acquired or not depending by the current locks.
 
+## The Lock Manager
+
+This is the class that actually allows you to acquire/release a lock distributing it on all the instances.
+
+```php
+use Everlution\Redlock\Manager\LockManager;
+use Everlution\Redlock\Manager\LockTypeManager;
+use Everlution\Redlock\Quorum\HalfPlusOneQuorum;
+use Everlution\Redlock\KeyGenerator\DefaultKeyGenerator;
+
+$lockManager = new \Everlution\Redlock\Manager\LockManager(
+    new HalfPlusOneQuorum(),
+    new DefaultKeyGenerator(),
+    new LockTypeManager(),
+    $defaultLockValidityTime, // if the lock validity time has not been specified in the lock object itself
+    $retryCount, // the number of times we want to try to acquire the lock on failure
+    $retryMaxDelay // the max delay before a retry
+);
+```
+
+## Examples
+
+Please take a look at the `examples` folder.
 ## To do
 
 * Add a new adapter for [PHP Redis extension] [4]
