@@ -7,7 +7,7 @@ It is worth it to take a look at the wikipedia page for [distributed locking] [2
 ## Requirements
 
 * PHP >= 5.4
-* Redis
+* Redis >= 2.8 as using the [SCAN] [6] command
 
 ## Installation
 
@@ -202,3 +202,4 @@ Please take a look at the `examples` folder.
 [3]: https://github.com/nrk/predis
 [4]: https://github.com/phpredis/phpredis
 [5]: https://github.com/michcald
+[6]: http://redis.io/commands/scan
